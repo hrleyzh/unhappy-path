@@ -12,7 +12,9 @@ be used as a blinded model ranking.
 
 - `tasks/<id>/` — the brief the model sees, the sample data it develops against,
   and the different data plus checks used for grading (`task.json`).
-- `template/` — the starting project every run begins from.
+- `template/` — the starting project every run begins from. Its React 18 / Vite 5 versions are
+  deliberately frozen: every recorded run started from them, so bumping them would change the
+  benchmark's starting conditions. Upgrade only alongside a fresh round of runs.
 - `bench/run.mjs` — build phase: one headless agent run per (task, model, run).
 - `bench/grade.mjs` — stress phase: replays each built app under changed
   conditions and scores it from browser measurements only.
